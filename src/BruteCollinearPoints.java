@@ -28,9 +28,13 @@
  *  slopeOrder(), and toString(). You may use java.util.Arrays and
  *  java.util.ArrayList.
  ******************************************************************************/
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
 public class BruteCollinearPoints {
 
-    // TODO: add your instance variables here
+    private final LineSegment[] foundSegments;
 
     /**
      * Finds all line segments containing 4 points.
@@ -40,22 +44,63 @@ public class BruteCollinearPoints {
      *         or contains a repeated point
      */
     public BruteCollinearPoints(Point[] points) {
-        // TODO
+        // Validate input array and elements before sorting to avoid NullPointerException
+        if (points == null) {
+            throw new IllegalArgumentException("points array cannot be null");
+        }
+        for (Point point : points) {
+            if (point == null) {
+                throw new IllegalArgumentException("points array cannot contain null");
+            }
+        }
+        Point[] sortedPoints = Arrays.copyOf(points, points.length);
+        Arrays.sort(sortedPoints);
+
+        for (int i = 1; i < sortedPoints.length; i++) {
+            if (sortedPoints[i].compareTo(sortedPoints[i - 1]) == 0) {
+                throw new IllegalArgumentException("points array cannot contain repeated points");
+            }
+        }
+
+        List<LineSegment> segmentsList = new ArrayList<>();
+        int n = sortedPoints.length;
+
+        for (int i = 0; i < n; i++) {
+            Point p = sortedPoints[i];
+            for (int j = i + 1; j < n; j++) {
+                Point q = sortedPoints[j];
+                double slopePQ = p.slopeTo(q);
+                for (int k = j + 1; k < n; k++) {
+                    Point r = sortedPoints[k];
+                    double slopePR = p.slopeTo(r);
+                    if (Double.compare(slopePQ, slopePR) != 0) {
+                        continue;
+                    }
+                    for (int l = k + 1; l < n; l++) {
+                        Point s = sortedPoints[l];
+                        double slopePS = p.slopeTo(s);
+                        if (Double.compare(slopePQ, slopePS) == 0) {
+                            segmentsList.add(new LineSegment(p, sortedPoints[l]));
+                        }
+                    }
+                }
+            }
+        }
+
+        foundSegments = segmentsList.toArray(new LineSegment[0]);
     }
 
     /**
      * Returns the number of line segments.
      */
     public int numberOfSegments() {
-        // TODO: replace this line with your code
-        return 0;
+        return foundSegments.length;
     }
 
     /**
      * Returns the line segments, each one exactly once.
      */
     public LineSegment[] segments() {
-        // TODO: replace this line with your code
-        return new LineSegment[0];
+        return Arrays.copyOf(foundSegments, foundSegments.length);
     }
 }
