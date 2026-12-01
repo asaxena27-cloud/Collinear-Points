@@ -1,8 +1,7 @@
 <component name="ProjectRunConfigurationManager">
   <configuration default="false" name="Checker (all tests)" type="Application" factoryName="Application">
     <option name="MAIN_CLASS_NAME" value="Checker" />
-    <module name="Collinear-Points" />
-    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <module name="Collinear Points" />
     <method v="2">
       <option name="Make" enabled="true" />
     </method>

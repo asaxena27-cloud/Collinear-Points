@@ -2,7 +2,7 @@
  *  Compilation:  javac Point.java
  *  Execution:    java Point
  *  Dependencies: none
- *  
+ *
  *  An immutable data type for points in the plane.
  *  For use on Coursera, Algorithms Part I programming assignment.
  *
@@ -60,7 +60,16 @@ public class Point implements Comparable<Point> {
      */
     public double slopeTo(Point that) {
         /* YOUR CODE HERE */
-        return 0.0;
+        if(this.x== that.x && this.y==that.y) {
+            return Double.NEGATIVE_INFINITY;
+        }
+            if (this.x == that.x) {
+                return Double.POSITIVE_INFINITY;
+            }
+            if (this.y == that.y) {
+                return 0.0;
+            }
+        return (double) ((that.y- this.y)/(that.x-this.x));
     }
 
     /**
@@ -76,8 +85,10 @@ public class Point implements Comparable<Point> {
      *         argument point
      */
     public int compareTo(Point that) {
-        /* YOUR CODE HERE */
-        return 0;
+        if (this.y != that.y) {
+            return Integer.compare(this.y, that.y);
+        }
+        return Integer.compare(this.x, that.x);
     }
 
     /**
@@ -87,8 +98,11 @@ public class Point implements Comparable<Point> {
      * @return the Comparator that defines this ordering on points
      */
     public Comparator<Point> slopeOrder() {
-        /* YOUR CODE HERE */
-        return null;
+        return new Comparator<Point>() {
+            public int compare(Point p1, Point p2) {
+                return Double.compare(slopeTo(p1), slopeTo(p2));
+            }
+        };
     }
 
 
@@ -108,6 +122,14 @@ public class Point implements Comparable<Point> {
      * Unit tests the Point data type.
      */
     public static void main(String[] args) {
-        /* YOUR CODE HERE */
+        Point p1 = new Point(1000, 1000);
+        Point p2 = new Point(3000, 2000);
+        Point p3 = new Point(1000, 5000);
+        Point p4 = new Point(4000, 1000);
+        System.out.println(p1.slopeTo(p2));
+        System.out.println(p1.slopeTo(p3));
+        System.out.println(p1.slopeTo(p4));
+        System.out.println(p1.slopeTo(p1));
+        System.out.println(p1.compareTo(p2));
     }
 }
