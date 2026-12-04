@@ -69,7 +69,7 @@ public class Point implements Comparable<Point> {
             if (this.y == that.y) {
                 return 0.0;
             }
-        return (double) ((that.y- this.y)/(that.x-this.x));
+        return (double) (that.y- this.y)/(that.x-this.x);
     }
 
     /**

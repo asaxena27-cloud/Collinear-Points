@@ -37,20 +37,37 @@ public class FastCollinearPoints {
 
         for (int i = 0; i < n; i++) {
             Point p = naturalOrder[i];
-            Point[] bySlope = Arrays.copyOf(naturalOrder, n);
-            Arrays.sort(bySlope, p.slopeOrder());
 
-            int start = 1;
-            while (start < n) {
-                double targetSlope = p.slopeTo(bySlope[start]);
+            // Copy all points except p so p isn't compared against itself
+            Point[] others = new Point[n - 1];
+            int idx = 0;
+            for (int j = 0; j < n; j++) {
+                if (j != i) {
+                    others[idx++] = naturalOrder[j];
+                }
+            }
+
+            Arrays.sort(others, p.slopeOrder());
+
+            int start = 0;
+            while (start < others.length) {
+                double targetSlope = p.slopeTo(others[start]);
+                Point min = p;
+                Point max = p;
+
+                if (others[start].compareTo(min) < 0) min = others[start];
+                if (others[start].compareTo(max) > 0) max = others[start];
+
                 int end = start + 1;
-                while (end < n && Double.compare(p.slopeTo(bySlope[end]), targetSlope) == 0) {
+                while (end < others.length && Double.compare(p.slopeTo(others[end]), targetSlope) == 0) {
+                    if (others[end].compareTo(min) < 0) min = others[end];
+                    if (others[end].compareTo(max) > 0) max = others[end];
                     end++;
                 }
 
-                int runLength = end - start;
-                if (runLength >= 3 && p.compareTo(bySlope[start]) < 0) {
-                    segmentsList.add(new LineSegment(p, bySlope[end - 1]));
+                // 3 other points + p = 4 collinear points; only add when p is the minimum endpoint
+                if (end - start >= 3 && p.compareTo(min) == 0) {
+                    segmentsList.add(new LineSegment(min, max));
                 }
 
                 start = end;
